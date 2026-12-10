@@ -604,7 +604,10 @@ const DW={'בסיס':[['שלום','สวัสดี','סַוַואדִי'],['�
 'מספרים':[['1','หนึ่ง','נְאוּנְג'],['2','สอง','סוֹנְג'],['3','สาม','סָאם'],['4','สี่','סִי'],['5','ห้า','הָא'],['10','สิบ','סִיפּ'],['20','ยี่สิบ','יִי סִיפּ'],['100','ร้อย','רוֹי'],['1,000','พัน','פַּן']],
 'חירום':[['עזרה!','ช่วยด้วย','צ׳וּאַי דוּאַי!'],['רופא','หมอ','מוֹ'],['בית חולים','โรงพยาบาล','רוֹנְג פַּיָאבָּאן'],['משטרה','ตำรวจ','טַמְרוּאַט'],['כואב לי','เจ็บ','גֶ׳פּ']]};
 let dc='בסיס';
-const speak=(t,l)=>{if(!t||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.85;speechSynthesis.speak(u)};
+let VO=[];const ldV=()=>{try{VO=speechSynthesis.getVoices()||[]}catch(e){}};if(window.speechSynthesis){ldV();speechSynthesis.onvoiceschanged=ldV}
+const pickV=l=>{const b=l.slice(0,2).toLowerCase();return VO.find(v=>v.lang&&v.lang.replace('_','-').toLowerCase()===l.toLowerCase())||VO.find(v=>v.lang&&v.lang.toLowerCase().startsWith(b))};
+const speak=(t,l)=>{if(!t||!window.speechSynthesis)return;ldV();const v=pickV(l);if(!v&&VO.length&&$('micS'))$('micS').textContent=l.startsWith('th')?'אין בטלפון קול בתאית. באייפון: הגדרות > נגישות > תוכן מוקרא > קולות > תאית.':'אין קול מתאים בטלפון.';
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l;if(v)u.voice=v;u.rate=.85;setTimeout(()=>{speechSynthesis.speak(u);speechSynthesis.resume()},60)};
 function dict(){$('dCat').innerHTML=Object.keys(DW).map(k=>`<button type="button" class="${k===dc?'on':''}" data-c="${k}">${k}</button>`).join('');
   $('dT').innerHTML='<tbody>'+DW[dc].map(p=>`<tr data-t="${esc(p[1])}"><td><b>${p[0]}</b></td><td class="th">${p[1]}</td><td>${p[2]}</td><td><button type="button" class="say" aria-label="השמע">🔊</button></td></tr>`).join('')+'</tbody>'}
 $('dCat').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){dc=b.dataset.c;dict()}});
@@ -620,7 +623,7 @@ async function translate(){const q=$('trIn').value.trim();if(!q)return;const o=$
   if(!r){try{const j=await (await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&dt=rm&sl=${L[td][0]}&tl=${L[other()][0]}&q=${encodeURIComponent(q)}`)).json();r=j[0].filter(x=>x[0]).map(x=>x[0]).join('');rm=(j[0].find(x=>!x[0]&&x[2])||[])[2]||''}catch(e){o.textContent='התרגום לא זמין כרגע. נסו שוב.';return}}
   o.innerHTML=esc(r)+(rm?`<small>${esc(rm)}</small>`:'');o.dataset.t=r;say(r,L[other()][1]);}
 const unlock=()=>{try{if(window.speechSynthesis&&!unlock.d){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);unlock.d=1}}catch(e){}};
-['mic','trGo','trSay'].forEach(id=>$(id).addEventListener('click',unlock,true));
+['trGo','trSay'].forEach(id=>$(id).addEventListener('click',unlock,true));
 $('trGo').addEventListener('click',translate);
 $('trSay').addEventListener('click',()=>say($('trOut').dataset.t,L[other()][1]));
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,dOn=false;
@@ -632,11 +635,11 @@ $('mic').addEventListener('click',()=>{
     DICT.start().catch(e=>{$('micS').textContent=e&&e.code==='not_granted'?'אין הרשאה למיקרופון. אפשר להקליד.':'לא הצלחתי להתחיל הקלטה.'});return}
   if(!SR){$('micS').textContent='כאן אין הקלטה. הקלידו, או השתמשו במיקרופון של המקלדת בטלפון.';return}
   if(rec){rec.stop();return}
-  try{rec=new SR();rec.lang=L[td][1];rec.interimResults=true;
-  rec.onresult=e=>{$('trIn').value=[...e.results].map(x=>x[0].transcript).join('')};
-  let err='';rec.onend=()=>{rec=null;$('mic').classList.remove('rec');if(err){$('micS').textContent=err;return}micOff();if($('trIn').value.trim())translate()};
-  rec.onerror=e=>{const st=navigator.standalone||matchMedia('(display-mode: standalone)').matches;err=e.error==='no-speech'?'לא שמעתי כלום. לחצו שוב ודברו.':(e.error==='not-allowed'||e.error==='service-not-allowed')?(st?'באייקון שבמסך הבית אין הקלטה. פתחו את הכתובת בספארי, או השתמשו במיקרופון של המקלדת.':'אין הרשאה למיקרופון. באייפון: הגדרות > ספארי > מיקרופון > לאפשר, וגם להפעיל את Siri והכתבה.'):'ההקלטה לא עבדה. אפשר להשתמש במיקרופון של המקלדת ואז "תרגם".'};
-  $('mic').classList.add('rec');$('micS').textContent='מקשיב...';rec.start()}catch(e){rec=null;micOff()}});
+  try{rec=new SR();rec.lang=L[td][1];rec.interimResults=true;const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);rec.continuous=iOS;rec.maxAlternatives=1;try{speechSynthesis.cancel()}catch(_){}
+  let sil=0;rec.onresult=e=>{let f='',i='';for(const x of e.results){if(x.isFinal)f+=x[0].transcript;else i=x[0].transcript}$('trIn').value=(f+' '+i).trim();clearTimeout(sil);sil=setTimeout(()=>{try{rec&&rec.stop()}catch(_){}},1800)};
+  let err='';rec.onend=()=>{clearTimeout(sil);rec=null;$('mic').classList.remove('rec');if(err){$('micS').textContent=err;return}micOff();if($('trIn').value.trim())translate();else{$('micS').textContent='לא נקלט דיבור. הקישו בתיבה ולחצו על המיקרופון במקלדת, ואז "תרגם".';$('trIn').focus()}};
+  rec.onerror=e=>{console.warn('SR',e.error);const st=navigator.standalone||matchMedia('(display-mode: standalone)').matches;err=e.error==='no-speech'?'לא שמעתי כלום. לחצו שוב ודברו.':(e.error==='not-allowed'||e.error==='service-not-allowed')?(st?'באייקון שבמסך הבית אין הקלטה. פתחו את הכתובת בספארי, או השתמשו במיקרופון של המקלדת.':'אין הרשאה למיקרופון. באייפון: הגדרות > ספארי > מיקרופון > לאפשר, וגם להפעיל את Siri והכתבה.'):'ההקלטה לא עבדה. אפשר להשתמש במיקרופון של המקלדת ואז "תרגם".'};
+  $('mic').classList.add('rec');$('micS').textContent='מקשיב... דברו עכשיו';rec.start();sil=setTimeout(()=>{try{rec&&rec.stop()}catch(_){}},9000)}catch(e){rec=null;micOff()}});
 $('dT').addEventListener('click',e=>{const r=e.target.closest('[data-t]');if(r&&TTS){e.stopImmediatePropagation();say(r.dataset.t,'th-TH')}},true);
 
 hotels();
