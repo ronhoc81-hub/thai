@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>תאילנד לילדים</title>
+<meta name="claude:search" content="אפליקציית טיול לילדים: לכל אחת מהבנות ארנק בבאט שבו הוא רושם קניות ורואה כמה נשאר, כרטיסי היכרות עם היעדים, טריוויה יומית ומילים בתאית. להורים יש מסך ניהול שבו קובעים תקציב, מוסיפים בונוס ורואים את הארנקים והנקודות של כולם. עיצוב צבעוני ושמח מימין לשמאל.">
+<style>
+/* VOICE: fun and a little grown-up, for girls of 10 and 13
+   IDEA: a travel passport you fill with stickers and stamps
+   PICTURE: sunset-tropics header with palms, a coin jar that empties, passport covers to pick
+   COLOUR and TYPE: coral #FF5D73, mango #FFB627, lagoon #14B8A6, grape ink #2D1B4E on blush; Rubik + Varela Round
+   LAYOUT: pick-your-passport screen, then wallet / learn / quiz / words tabs; parent screen behind a code */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Varela+Round&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#FFF3F6,#170d24);--card:light-dark(#ffffff,#26173a);--ink:light-dark(#2D1B4E,#FBEFFF);--mut:light-dark(#7a6a90,#bfaed6);--jade:#14B8A6;--mango:#FFB627;--red:#FF5D73;--line:light-dark(#F6DCE6,#3d2a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(600px 400px at 100% 0,light-dark(#FFE3EA,#2a1240),transparent),radial-gradient(500px 500px at 0 60%,light-dark(#DDF7F3,#10283a),transparent),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.5 'Varela Round',Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.left,.kid,.q,button{font-family:Rubik,'Varela Round',sans-serif}
+.wrap{max-width:900px;margin:auto;padding:0 max(4vw,14px) 70px}
+header{position:relative;color:#fff;background:linear-gradient(120deg,#FF5D73,#FF8A5B 50%,#FFB627);overflow:hidden}
+header::after{content:'';position:absolute;inset:auto 0 0 0;height:70px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='none'%3E%3Cpath d='M0 50 Q100 30 200 48 T400 44 V70 H0Z' fill='%2314B8A6' opacity='.55'/%3E%3Cpath d='M0 60 Q120 48 240 60 T400 56 V70 H0Z' fill='%232D1B4E' opacity='.35'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;pointer-events:none}
+header .palm{position:absolute;inset-inline-start:10px;bottom:0;width:90px;height:110px;opacity:.9;pointer-events:none}
+header .wrap{position:relative;z-index:1}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:22px;padding-bottom:40px}
+h1{text-shadow:0 2px 0 #00000022}
+h1{margin:0;font-size:clamp(24px,5vw,36px);line-height:1.1;font-weight:800}
+h2{font-size:26px;margin:18px 0 10px}h3{margin:0 0 6px;font-size:19px}
+button{font:inherit;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700;transition:transform .15s}
+button:active{transform:scale(.96)}
+button.pri{background:linear-gradient(135deg,var(--red),var(--mango));border:0;color:#fff;box-shadow:0 4px 0 light-dark(#e04a5f,#a3324a)}
+button.ghost{background:transparent;color:#fff;border-color:#ffffff66;min-height:40px}
+button:focus-visible,input:focus,select:focus{outline:3px solid var(--mango);outline-offset:2px}
+input,select{font:inherit;font-size:17px;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card);color:var(--ink);width:100%}
+.card{background:var(--card);border-radius:26px;padding:18px;box-shadow:0 6px 24px light-dark(#ff5d7322,#00000055);margin-top:14px;border:2px solid var(--line)}
+.mut{color:var(--mut)}small{color:var(--mut);font-size:14px}
+.view{display:none}.view.on{display:block}
+/* pick */
+.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.kid{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 12px 20px;border-radius:18px 28px 28px 18px;border:0;color:#fff;min-height:240px;font-size:28px;box-shadow:inset 10px 0 0 #00000022,0 10px 24px #2D1B4E33}
+.kid:nth-child(odd){rotate:-2deg}.kid:nth-child(even){rotate:2deg}
+.kid:hover{transform:translateY(-4px)}
+.kid .pp{font-size:12px;letter-spacing:.5px;opacity:.85;border:1.5px solid #ffffffaa;border-radius:999px;padding:0 10px}
+.kid svg{width:96px;height:96px}
+.kid small{color:#fff;opacity:.85;font-size:15px}
+/* tabs */
+.tabs{display:flex;gap:6px;margin-top:14px;overflow-x:auto}
+.tabs button{flex:none}.tabs button.on{background:var(--jade);color:#fff;border-color:var(--jade);box-shadow:0 4px 0 #00000022}
+.pane{display:none}.pane.on{display:block}
+/* wallet */
+.jar{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.jar svg{width:150px;height:180px}
+.left{font-size:clamp(40px,10vw,60px);font-weight:800;line-height:1;direction:ltr;text-align:right}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
+.form label{display:grid;gap:4px;font-size:15px;color:var(--mut)}
+.tx{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:2px dashed var(--line)}
+.tx b{direction:ltr;text-align:left;white-space:nowrap}
+.plus{color:var(--jade)}.minus{color:var(--red)}
+.save{background:linear-gradient(135deg,light-dark(#E6FAF7,#123033),light-dark(#FFF1C9,#3d2a10));border-radius:22px;padding:14px 16px;margin-top:14px;border:2px dashed var(--jade)}
+/* learn */
+.places{display:grid;gap:14px}
+.place{display:grid;grid-template-columns:130px 1fr;overflow:hidden;padding:0}
+.place svg{width:100%;height:100%;min-height:140px;display:block}
+.place .in{padding:16px}
+.place ul{margin:6px 0;padding-inline-start:20px}.place li{margin:4px 0}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.word{border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center;cursor:pointer;background:var(--card);min-height:120px}
+.word .th{font-size:26px}.word.got{border-color:var(--jade);background:light-dark(#E6FAF7,#123033);rotate:-1.5deg}
+/* quiz */
+.q{font-size:21px;font-weight:600;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:right;min-height:54px}
+.opts button.ok{background:#1F6F5C;color:#fff;border-color:#1F6F5C}
+.opts button.no{background:#6b5a4a;color:#fff;border-color:#6b5a4a}
+.stars{display:flex;flex-wrap:wrap;gap:6px;font-size:26px;color:var(--mango)}
+.stk{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:light-dark(#FFF1C9,#3d2a10);box-shadow:0 2px 0 #00000018}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.cat{min-height:42px;padding:0 14px;font-size:15px}
+.cat.on{background:var(--jade);color:#fff;border-color:var(--jade)}
+.brk{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--line);margin:8px 0}
+.brk i{height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--mut)}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px}
+.note{font-size:14px;background:light-dark(#FFF1C9,#3d2a10);border-radius:14px;padding:8px 12px;margin-top:10px}
+.conf{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;pointer-events:none;z-index:50;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}}
+.qlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.qlist button{min-height:44px;min-width:44px;padding:0 10px}
+.qlist button.done{background:var(--jade);color:#fff;border-color:var(--jade)}
+.qlist button.cur{border-color:var(--mango)}
+/* parent */
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+td.n{text-align:left;direction:ltr;white-space:nowrap}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.status{font-size:14px;padding:8px 12px;border-radius:12px;background:light-dark(#fdf0d8,#3a2f22);margin-top:12px}
+@media(max-width:560px){.jar{grid-template-columns:100px 1fr}.jar svg{width:100px;height:120px}.place{grid-template-columns:1fr}.place svg{height:110px;min-height:110px}}
+@media(prefers-reduced-motion:no-preference){.coin{animation:drop .5s ease-out}@keyframes drop{from{transform:translateY(-30px);opacity:0}}}
+
+/* iPhone */
+html{-webkit-text-size-adjust:100%}
+a,button,label,input,select,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{cursor:pointer}
+input,select,textarea{font-size:16px!important}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+header{padding-top:env(safe-area-inset-top)}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+</style>
+</head>
+<body>
+<header><svg class="palm" viewBox="0 0 90 110" aria-hidden="true"><path d="M48 110Q52 70 40 40" stroke="#2D1B4E" stroke-width="5" fill="none" opacity=".5"/><g fill="#2D1B4E" opacity=".5"><path d="M40 40q-30-4-40 14q20-10 40-14Z"/><path d="M40 40q26-14 46 2q-22-6-46-2Z"/><path d="M40 40q-6-24-28-32q18 14 28 32Z"/><path d="M40 40q14-26 40-28q-24 10-40 28Z"/></g></svg><div class="wrap"><h1 id="ttl">תאילנד לילדים</h1><div><button class="ghost" id="back" type="button" hidden>החלפת ילד</button> <button class="ghost" id="toParent" type="button">הורים</button></div></div></header>
+<div class="wrap">
+  <div id="st" class="status" hidden></div>
+
+  <div class="view on" id="vPick">
+    <h2>של מי הדרכון?</h2>
+    <div class="kids" id="kids"></div>
+  </div>
+
+  <div class="view" id="vKid">
+    <div class="tabs" id="ktabs"><button data-p="wallet" class="on" type="button">הארנק שלי</button><button data-p="learn" type="button">להכיר את תאילנד</button><button data-p="quiz" type="button">טריוויה</button><button data-p="words" type="button">מילים בתאית</button></div>
+
+    <div class="pane on" id="pwallet">
+      <div class="card jar">
+        <svg viewBox="0 0 150 180" aria-hidden="true"><defs><clipPath id="jc"><path d="M30 40h90v120a14 14 0 0 1-14 14H44a14 14 0 0 1-14-14Z"/></clipPath></defs>
+          <rect x="40" y="18" width="70" height="20" rx="6" fill="var(--mango)"/>
+          <path d="M30 40h90v120a14 14 0 0 1-14 14H44a14 14 0 0 1-14-14Z" fill="var(--line)"/>
+          <g clip-path="url(#jc)"><rect id="fill" x="30" y="174" width="90" height="0" fill="var(--mango)"/><g id="coins" fill="#F7C873"></g></g>
+          <path d="M30 40h90v120a14 14 0 0 1-14 14H44a14 14 0 0 1-14-14Z" fill="none" stroke="var(--ink)" stroke-width="3" opacity=".25"/></svg>
+        <div><div class="mut">נשאר לי</div><div class="left" id="left"></div><div id="leftIls" class="mut"></div><div id="spent" class="mut" style="margin-top:6px"></div></div>
+      </div>
+      <div class="card">
+        <h3>קניתי משהו</h3><div class="cats" id="bCats"></div>
+        <form class="form" id="buy">
+          <label>כמה באט? <input id="bAmt" type="number" min="1" inputmode="numeric" required></label>
+          <label>מה קניתי? <input id="bNote" type="text" placeholder="חולצה מהשוק, מתנה לסבתא..."></label>
+          <label>מיקחתי? הנחה בבאט <input id="bDisc" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+          <button class="pri" type="submit">לרשום</button>
+        </form>
+        <div id="conv" class="mut" style="margin-top:8px"></div><div class="note">אוכל, 7-Eleven ואטרקציות על אבא ואמא. הארנק שלך הוא לבגדים, מתנות, משחקים, מזכרות וכל השאר.</div>
+      </div>
+      <div class="save" id="saveBox"></div>
+      <div class="card"><h3>על מה הוצאתי</h3><div class="brk" id="brk"></div><div class="lg" id="lg"></div></div>
+      <div class="card"><h3>מה קניתי</h3><div id="txs"></div></div>
+    </div>
+
+    <div class="pane" id="plearn"><div class="places" id="places"></div></div>
+
+    <div class="pane" id="pquiz">
+      <div class="card"><div class="row"><span class="mut">הנקודות שלי: </span><b id="qScore"></b></div><div class="stars" id="qStars"></div></div>
+      <div class="card" id="qBox"></div>
+      <div class="qlist" id="qList"></div>
+    </div>
+
+    <div class="pane" id="pwords"><p class="mut">לוחצים על מילה שלמדתם להגיד. מי יודע הכי הרבה?</p><div class="words" id="words"></div></div>
+  </div>
+
+  <div class="view" id="vLock">
+    <h2>מסך הורים</h2>
+    <div class="card"><form id="lock" class="form"><label>קוד הורים <input id="pin" type="password" inputmode="numeric" autocomplete="off"></label><button class="pri" type="submit">כניסה</button></form><small>הקוד ההתחלתי הוא 2027. אפשר לשנות אותו בפנים. זו נעילה פשוטה נגד לחיצות, לא אבטחה.</small><div id="pinErr" class="mut"></div></div>
+  </div>
+
+  <div class="view" id="vParent">
+    <h2>מסך הורים</h2>
+    <div class="card"><h3>סיכום</h3><div style="overflow-x:auto"><table id="pSum"></table></div></div>
+    <div class="pk" id="pKids"></div>
+    <div class="card"><h3>הגדרות</h3>
+      <div class="form">
+        <label>שער באט בשקלים <input id="sRate" type="number" step="0.001"></label>
+        <label>מה שנשאר בסוף, כפול <input id="sMult" type="number" step="0.5" min="1"></label>
+        <label>נקודה בטריוויה שווה (באט) <input id="sQuiz" type="number" min="0"></label>
+        <label>קוד הורים חדש <input id="sPin" type="text" inputmode="numeric"></label>
+        <button class="pri" id="sSave" type="button">שמירה</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KIDS=[{id:'ariel',n:'אריאל',c:'#FF5D73',c2:'#FF9F45'},{id:'noa',n:'נועה',c:'#8B5CF6',c2:'#14B8A6'}];
+const BCATS=[['clothes','בגדים','#FF5D73'],['gifts','מתנות','#FFB627'],['fun','משחקים וצעצועים','#14B8A6'],['souv','מזכרות','#8B5CF6'],['beauty','יופי ואקססוריז','#F472B6'],['other','אחר','#94A3B8']];
+const DEF_SET={rate:0.11,mult:2,quiz:20,pin:'2027'};
+const DEF_W={budget:10000,txs:[],quiz:{},words:{}};
+let SET={...DEF_SET};const W={};KIDS.forEach(k=>W[k.id]={...DEF_W,txs:[],quiz:{},words:{}});
+let kid=null,db=null,live=false;
+const bt=n=>Math.round(n).toLocaleString('en-US')+' ฿';
+const ils=n=>Math.round(n*SET.rate).toLocaleString('en-US')+' ₪';
+const status=t=>{$('st').hidden=!t;$('st').textContent=t||''};
+
+/* ---- storage: shared db when available, else this device ---- */
+const LS='thai-kids-v1';
+try{const v=JSON.parse(localStorage.getItem(LS));if(v){Object.assign(SET,v.set||{});KIDS.forEach(k=>{if(v.w&&v.w[k.id])W[k.id]=v.w[k.id]})}}catch(e){}
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify({set:SET,w:W}))}catch(e){}};
+async function saveKid(id){lsSave();if(db){try{await db.doc('wallets/'+id).set(W[id])}catch(e){status('השמירה המשותפת נכשלה. נשמר במכשיר הזה.')}}}
+async function saveSet(){lsSave();if(db){try{await db.doc('settings/main').set(SET)}catch(e){status('השמירה המשותפת נכשלה. נשמר במכשיר הזה.')}}}
+status('מתחבר לשמירה המשותפת…');
+const tmo=setTimeout(()=>{if(!live)status('אין חיבור לשמירה המשותפת. הנתונים נשמרים רק במכשיר הזה.')},10000);
+(async()=>{try{const c=window.claude;db=c&&c.use?await c.use('db'):null}catch(e){db=null}
+  if(!db){clearTimeout(tmo);status('אין חיבור לשמירה המשותפת (צריך להיות מחובר ל-Claude). הנתונים נשמרים רק במכשיר הזה.');return}
+  db.collection('wallets').onSnapshot(s=>{s.docs.forEach(d=>{if(W[d.id])W[d.id]={...DEF_W,...d.data()}});live=true;clearTimeout(tmo);status('');lsSave();render()},()=>status('קריאה מהשמירה המשותפת נכשלה.'));
+  db.doc('settings/main').onSnapshot(s=>{if(s.exists){SET={...DEF_SET,...s.data()};lsSave();render()}},()=>{});
+})();
+
+/* ---- art ---- */
+const face=(c,i)=>`<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#ffffff33"/><path d="M14 46q-2-34 28-34t28 34v26q-6 4-12 0V48H26v24q-6 4-12 0Z" fill="#3b2414"/><circle cx="42" cy="44" r="22" fill="#F7D9B5"/><path d="M20 40q6-20 22-20t22 20q-14-10-22-10t-22 10Z" fill="#3b2414"/><circle cx="34" cy="44" r="2.8" fill="#2D1B4E"/><circle cx="50" cy="44" r="2.8" fill="#2D1B4E"/><circle cx="30" cy="51" r="3" fill="#ff8fa3" opacity=".6"/><circle cx="54" cy="51" r="3" fill="#ff8fa3" opacity=".6"/><path d="M35 54q7 6 14 0" stroke="#2D1B4E" stroke-width="2.5" fill="none" stroke-linecap="round"/>${i?'<path d="M58 26l6-6 3 8-8 2Z" fill="#FFB627"/><circle cx="62" cy="26" r="3" fill="#fff"/>':'<circle cx="60" cy="26" r="6" fill="#FFB627"/><circle cx="60" cy="26" r="2.5" fill="#fff"/>'}</svg>`;
+function confetti(n=40){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#FF5D73','#FFB627','#14B8A6','#8B5CF6','#F472B6'];for(let i=0;i<n;i++){const e=document.createElement('i');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=cs[i%cs.length];e.style.animationDelay=Math.random()*.4+'s';e.style.animationDuration=1.2+Math.random()+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}}
+const ART={
+ dxb:`<svg viewBox="0 0 130 140" preserveAspectRatio="xMidYMid slice"><rect width="130" height="140" fill="#F2A23A"/><circle cx="30" cy="30" r="14" fill="#FFF8EC"/><path d="M58 140V90h4V55h3V25l2-20 2 20v30h3v35h4v50Z" fill="#2A1E14"/><path d="M0 120q30-12 65-4t65 0v24H0Z" fill="#E8C690"/></svg>`,
+ bkk:`<svg viewBox="0 0 130 140" preserveAspectRatio="xMidYMid slice"><rect width="130" height="140" fill="#B3261E"/><circle cx="100" cy="30" r="13" fill="#F7C873"/><path d="M40 140V100h8l6-35 6-40 6 40 6 35h8v40Z" fill="#F7C873"/><path d="M0 125q65-10 130 0v15H0Z" fill="#7a1712"/><path d="M14 128h34l-5 7H19Z" fill="#FFF8EC"/></svg>`,
+ hkt:`<svg viewBox="0 0 130 140" preserveAspectRatio="xMidYMid slice"><rect width="130" height="140" fill="#8fd0c4"/><circle cx="30" cy="32" r="14" fill="#FFF8EC"/><path d="M50 100q22-70 44 0Z" fill="#1F6F5C"/><path d="M0 98q65-10 130 0v42H0Z" fill="#1d8a9e"/><g fill="#7b6a5a"><ellipse cx="80" cy="118" rx="22" ry="12"/><circle cx="100" cy="110" r="9"/><path d="M106 112q10 6 6 16" stroke="#7b6a5a" stroke-width="4" fill="none"/></g></svg>`,
+ usm:`<svg viewBox="0 0 130 140" preserveAspectRatio="xMidYMid slice"><rect width="130" height="140" fill="#FFF0D4"/><circle cx="100" cy="30" r="14" fill="#F2A23A"/><path d="M0 95q65-8 130 0v45H0Z" fill="#1d8a9e"/><path d="M62 96q4-40-6-62" stroke="#2A1E14" stroke-width="4" fill="none"/><g fill="#1F6F5C"><path d="M56 34q-24-2-34 12q18-8 34-12Z"/><path d="M56 34q20-10 36 2q-18-4-36-2Z"/><path d="M56 34q-4-18-22-24q14 12 22 24Z"/></g><g fill="#F2A23A"><path d="M30 118l6-4 6 4-6 4Z"/><path d="M84 124l5-3 5 3-5 3Z"/></g></svg>`};
+
+/* ---- content ---- */
+const PLACES=[
+ {a:'dxb',t:'דובאי',d:'9.4, בדרך',f:['הבורג׳ ח׳ליפה הוא הבניין הכי גבוה בעולם: 828 מטר, כמו 3 מגדלי עזריאלי אחד על השני.','מופע המזרקות יורה מים לגובה של בניין של 50 קומות.','בדובאי יש מדבר, אבל יש בקניון אפילו מסלול סקי עם שלג.'],m:'למצוא את הדג הכי גדול באקווריום בקניון.'},
+ {a:'bkk',t:'בנגקוק',d:'10–12.4 ו-23–25.4',f:['השם המלא של בנגקוק הוא השם הארוך בעולם לעיר: יותר מ-160 אותיות!','בוואט פו שוכב בודהה מזהב באורך 46 מטר. אפילו כפות הרגליים שלו מקושטות בפנינים.','לבודהה יש אוזניים ארוכות כי פעם הוא היה נסיך עם עגילים כבדים מזהב.','בתאילנד לא נוגעים בראש של אף אחד: זה המקום הכי מכובד בגוף. ולא מצביעים ברגל.'],m:'לספור כמה פסלי בודהה רואים ביום אחד.'},
+ {a:'hkt',t:'פוקט',d:'12–17.4',f:['פוקט היא האי הכי גדול בתאילנד.','במפרץ מאיה צילמו סרט מפורסם, והוא היה כל כך פופולרי שסגרו אותו כמה שנים כדי שהטבע יתאושש.','פיל אוכל בערך 150 קילו אוכל ביום. ובמקלט הפילים לא רוכבים עליהם, רק מאכילים ומסתכלים.','ב-13–15 באפריל זה סונגקרן, ראש השנה התאי: כל המדינה עושה מלחמת מים ענקית. זה מנקה את מזל השנה הקודמת.'],m:'להאכיל פיל ולספור כמה בננות הוא אכל.'},
+ {a:'usm',t:'קוסמוי',d:'17–23.4',f:['בקוסמוי יש יותר עצי קוקוס מאנשים, והיא שולחת קוקוסים לכל תאילנד.','פעם אימנו קופים לקטוף קוקוסים מהעצים הגבוהים.','בפארק אנג תונג יש 42 איים, ובאחד מהם אגם ירוק בתוך האי.','דגי ליצן (כמו נמו) גרים באנמונות ים ולא נעקצים מהן.'],m:'למצוא 5 צבעים שונים של דגים בשנורקל.'}];
+const QUIZ=[
+ ['באיזו עיר אנחנו עוצרים בדרך לתאילנד?',['דובאי','לונדון','אתונה'],0],
+ ['איך אומרים שלום בתאית?',['סַוַואדִי','קוֹפּ קוּן','מַאי פֶּט'],0],
+ ['מה המטבע של תאילנד?',['דולר','באט','יורו'],1],
+ ['איזה חיה היא הסמל של תאילנד?',['נמר','פיל','קוף'],1],
+ ['כמה באט שווים בערך 1 שקל?',['בערך 9 באט','בערך 100 באט','בערך באט אחד'],0],
+ ['באיזה אי אנחנו ישנים 5 לילות במריוט?',['קוסמוי','פוקט','פי פי'],1],
+ ['מה חוגגים ב-13 באפריל בתאילנד?',['סונגקרן, פסטיבל המים','חג המולד','יום הולדת למלך'],0],
+ ['איפה בגוף לא נוגעים לתאילנדים?',['ביד','בראש','בכתף'],1],
+ ['מה אוכל פיל ביום, בערך?',['5 קילו','150 קילו','1,000 קילו'],1],
+ ['למה לבודהה יש אוזניים ארוכות?',['כי הוא שמע מוזיקה','כי ענד עגילים כבדים כנסיך','ככה הוא נולד'],1],
+ ['מה גדל הכי הרבה בקוסמוי?',['קוקוסים','תפוחים','תותים'],0],
+ ['כמה איים יש בפארק אנג תונג?',['3','42','1,000'],1],
+ ['איך אומרים "לא חריף" בתאית?',['מַאי פֶּט','טָאו רַאי','נַאם'],0],
+ ['באיזה נהר שטים בבנגקוק?',['הירדן','צ׳או פראיה','הנילוס'],1],
+ ['מה צריך ללבוש במקדש?',['בגד ים','בגדים שמכסים כתפיים וברכיים','כובע'],1],
+ ['איך אומרים תודה בתאית?',['קוֹפּ קוּן','סַוַואדִי','צֶ׳ק בִּין'],0],
+ ['מה היה הכי כיף בטיול? (כל תשובה נכונה!)',['הים','הפילים','האוכל'],-1]];
+const WORDS=[['שלום','สวัสดี','סַוַואדִי'],['תודה','ขอบคุณ','קוֹפּ קוּן'],['כמה זה עולה?','เท่าไหร่','טָאו רַאי?'],['לא חריף','ไม่เผ็ด','מַאי פֶּט'],['טעים!','อร่อย','אַרוֹי!'],['מים','น้ำ','נַאם'],['פיל','ช้าง','צַ׳אנְג'],['ים','ทะเล','תַלֶה'],['זול יותר?','ลดได้ไหม','לוֹט דַאי מַאי?'],['אין בעיה','ไม่เป็นไร','מַאי פֶּן רַאי']];
+
+/* ---- kid picker ---- */
+function renderPick(){$('kids').innerHTML=KIDS.map((k,i)=>{const w=W[k.id];return `<button class="kid" type="button" data-k="${k.id}" style="background:linear-gradient(150deg,${k.c},${k.c2})"><span class="pp">דרכון · תאילנד 2027</span>${face(k.c,i)}${k.n}<small>${bt(left(w))} בארנק · ${score(w)} כוכבים</small></button>`}).join('')}
+$('kids').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)openKid(b.dataset.k)});
+const spentOf=w=>w.txs.filter(t=>t.amt<0).reduce((a,t)=>a-t.amt,0);
+const left=w=>w.budget+w.txs.reduce((a,t)=>a+t.amt,0)+score(w)*SET.quiz;
+const score=w=>Object.values(w.quiz||{}).filter(Boolean).length;
+function show(v){['vPick','vKid','vLock','vParent'].forEach(x=>$(x).classList.toggle('on',x===v));$('back').hidden=v==='vPick';$('toParent').hidden=v==='vParent'||v==='vLock';scrollTo(0,0)}
+function openKid(id){kid=id;const k=KIDS.find(x=>x.id===id);$('ttl').textContent='הדרכון של '+k.n;document.documentElement.style.setProperty('--jade',k.c);show('vKid');render()}
+$('back').addEventListener('click',()=>{kid=null;$('ttl').textContent='תאילנד לילדים';document.documentElement.style.removeProperty('--jade');show('vPick');render()});
+$('ktabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;document.querySelectorAll('#ktabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p'+b.dataset.p))});
+
+/* ---- wallet ---- */
+function renderWallet(){const w=W[kid],l=left(w),tot=w.budget+w.txs.filter(t=>t.amt>0).reduce((a,t)=>a+t.amt,0)+score(w)*SET.quiz;
+  $('left').textContent=bt(l);$('leftIls').textContent='שזה בערך '+ils(l);$('spent').textContent='הוצאתי '+bt(spentOf(w))+' מתוך '+bt(tot);
+  const p=Math.max(0,Math.min(1,tot?l/tot:0)),h=134*p;$('fill').setAttribute('y',174-h);$('fill').setAttribute('height',h);
+  let c='';const n=Math.round(p*14);for(let i=0;i<n;i++){c+=`<ellipse class="coin" cx="${45+(i%4)*20+(i%8>3?10:0)}" cy="${166-Math.floor(i/4)*14}" rx="9" ry="5"/>`}$('coins').innerHTML=c;
+  renderBrk(w);$('saveBox').innerHTML=`<b>אתגר החיסכון:</b> מה שיישאר בסוף הטיול, אבא ואמא נותנים פי ${esc(SET.mult)} בשקלים בבית. אם הייתי מסיים עכשיו, הייתי מקבל <b>${ils(l*SET.mult)}</b>.`;
+  const txs=w.txs.map((t,i)=>({t,i})).reverse();
+  $('txs').innerHTML=txs.length?txs.map(({t})=>`<div class="tx"><span>${esc(t.note||(t.amt>0?'בונוס':'קנייה'))}${t.disc?` <small>· מיקחתי ${bt(t.disc)}!</small>`:''}<br><small>${esc(t.d||'')}${t.by==='p'?' · מאבא/אמא':''}</small></span><b class="${t.amt>0?'plus':'minus'}">${t.amt>0?'+':'−'}${bt(Math.abs(t.amt))}</b></div>`).join(''):'<p class="mut">עוד לא קניתי כלום.</p>';
+}
+let bcat='clothes';
+const drawCats=()=>{$('bCats').innerHTML=BCATS.map(c=>`<button type="button" class="cat${c[0]===bcat?' on':''}" data-c="${c[0]}">${c[1]}</button>`).join('')};
+$('bCats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){bcat=b.dataset.c;drawCats()}});drawCats();
+function renderBrk(w){const by={};w.txs.filter(t=>t.amt<0).forEach(t=>{const c=t.cat||'other';by[c]=(by[c]||0)-t.amt});const tot=Object.values(by).reduce((a,b)=>a+b,0);
+  $('brk').innerHTML=tot?BCATS.filter(c=>by[c[0]]).map(c=>`<i style="width:${by[c[0]]/tot*100}%;background:${c[2]}"></i>`).join(''):'';
+  $('lg').innerHTML=tot?BCATS.filter(c=>by[c[0]]).map(c=>`<span><i style="background:${c[2]}"></i>${c[1]} ${bt(by[c[0]])}</span>`).join(''):'<span>עוד לא הוצאת כלום. כל הכבוד!</span>'}
+const today=()=>{const d=new Date();return d.getDate()+'.'+(d.getMonth()+1)};
+$('bAmt').addEventListener('input',e=>{const v=+e.target.value||0;$('conv').textContent=v?`${bt(v)} = ${ils(v)}`:''});
+$('buy').addEventListener('submit',e=>{e.preventDefault();const a=+$('bAmt').value;if(!a||!kid)return;
+  const disc=+$('bDisc').value||0;W[kid].txs=[...W[kid].txs,{amt:-a,cat:bcat,note:$('bNote').value.trim().slice(0,60)||BCATS.find(c=>c[0]===bcat)[1],disc,d:today(),at:Date.now()}].slice(-200);if(disc)confetti(30);
+  $('bAmt').value='';$('bNote').value='';$('bDisc').value='';$('conv').textContent='';saveKid(kid);render()});
+
+/* ---- learn ---- */
+$('places').innerHTML=PLACES.map(p=>`<div class="card place">${ART[p.a]}<div class="in"><h3>${p.t} <small>${p.d}</small></h3><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><div><b>משימה:</b> ${p.m}</div></div></div>`).join('');
+
+/* ---- quiz ---- */
+let qi=0;
+function renderQuiz(){const w=W[kid];const s=score(w);$('qScore').textContent=s+' מתוך '+QUIZ.length+(SET.quiz?` · כל נקודה = ${bt(SET.quiz)} לארנק`:'');$('qStars').innerHTML=s?Array.from({length:s},()=>'<span class="stk">★</span>').join(''):'<span class="mut" style="font-size:16px">עוד אין כוכבים. קדימה!</span>';
+  const q=QUIZ[qi],ans=w.quiz[qi];
+  $('qBox').innerHTML=`<small>שאלה ${qi+1}</small><div class="q">${q[0]}</div><div class="opts">${q[1].map((o,j)=>`<button type="button" data-a="${j}" class="${ans!==undefined&&(q[2]===-1||j===q[2])?'ok':''}">${o}</button>`).join('')}</div><div id="qMsg" class="mut" style="margin-top:8px">${ans!==undefined?(ans?'צדקת! ⭐':'נסו את השאלה הבאה'):''}</div>`;
+  $('qList').innerHTML=QUIZ.map((_,j)=>`<button type="button" data-q="${j}" class="${w.quiz[j]!==undefined?'done':''} ${j===qi?'cur':''}">${j+1}</button>`).join('');
+}
+$('qBox').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const w=W[kid];if(w.quiz[qi]!==undefined)return;
+  const q=QUIZ[qi],ok=q[2]===-1||+b.dataset.a===q[2];w.quiz={...w.quiz,[qi]:ok};if(ok)confetti();if(!ok)b.classList.add('no');saveKid(kid);renderQuiz();renderWallet();
+  if(!ok)document.querySelector(`#qBox [data-a="${b.dataset.a}"]`).classList.add('no')});
+$('qList').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){qi=+b.dataset.q;renderQuiz()}});
+
+/* ---- words ---- */
+function renderWords(){const w=W[kid];$('words').innerHTML=WORDS.map((x,i)=>`<button type="button" class="word${w.words[i]?' got':''}" data-w="${i}"><div class="th">${x[1]}</div><b>${x[2]}</b><div class="mut">${x[0]}</div>${w.words[i]?'<small>יודע/ת ✓</small>':''}</button>`).join('')}
+$('words').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=W[kid],i=b.dataset.w;w.words={...w.words,[i]:!w.words[i]};saveKid(kid);renderWords()});
+
+/* ---- parent ---- */
+$('toParent').addEventListener('click',()=>{$('pin').value='';$('pinErr').textContent='';show('vLock');$('pin').focus()});
+$('lock').addEventListener('submit',e=>{e.preventDefault();if($('pin').value===String(SET.pin)){show('vParent');render()}else $('pinErr').textContent='קוד שגוי'});
+function renderParent(){
+  $('pSum').innerHTML='<thead><tr><th>ילד</th><th>תקציב</th><th>הוציא</th><th>נשאר</th><th>טריוויה</th><th>מילים</th><th>בבית יקבל</th></tr></thead><tbody>'+KIDS.map(k=>{const w=W[k.id],l=left(w);return `<tr><td><b>${k.n}</b></td><td class="n">${bt(w.budget)}</td><td class="n">${bt(spentOf(w))}</td><td class="n">${bt(l)}</td><td class="n">${score(w)}/${QUIZ.length}</td><td class="n">${Object.values(w.words||{}).filter(Boolean).length}/${WORDS.length}</td><td class="n">${ils(l*SET.mult)}</td></tr>`}).join('')+'</tbody>';
+  $('pKids').innerHTML=KIDS.map(k=>{const w=W[k.id];return `<div class="card"><h3 style="color:${k.c}">${k.n}</h3>
+   <div class="form"><label>תקציב התחלתי (באט) <input type="number" min="0" data-bud="${k.id}" value="${w.budget}"></label></div>
+   <div class="form" style="margin-top:8px"><label>בונוס / קנס (באט, מינוס לקנס) <input type="number" data-bon="${k.id}"></label><label>על מה <input type="text" data-bonn="${k.id}" placeholder="עזר באריזה"></label><button type="button" class="pri" data-addb="${k.id}">הוספה</button></div>
+   <div style="margin-top:10px;max-height:260px;overflow:auto">${w.txs.length?w.txs.map((t,i)=>({t,i})).reverse().map(({t,i})=>`<div class="tx"><span>${esc(t.note||'')}<br><small>${esc(t.d||'')}</small></span><span><b class="${t.amt>0?'plus':'minus'}">${t.amt>0?'+':'−'}${bt(Math.abs(t.amt))}</b> <button type="button" data-del="${k.id}:${i}" style="min-height:36px;padding:0 10px">מחיקה</button></span></div>`).join(''):'<small>אין תנועות</small>'}</div></div>`}).join('');
+  $('sRate').value=SET.rate;$('sMult').value=SET.mult;$('sQuiz').value=SET.quiz;$('sPin').value='';
+}
+$('pKids').addEventListener('change',e=>{const id=e.target.dataset.bud;if(id){W[id]={...W[id],budget:+e.target.value||0};saveKid(id);render()}});
+$('pKids').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.addb){const id=b.dataset.addb,a=+document.querySelector(`[data-bon="${id}"]`).value;if(!a)return;W[id].txs=[...W[id].txs,{amt:a,note:document.querySelector(`[data-bonn="${id}"]`).value.trim().slice(0,60)||(a>0?'בונוס':'קנס'),d:today(),by:'p',at:Date.now()}].slice(-200);saveKid(id);render()}
+  if(b.dataset.del){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='בטוח?';return}const [id,i]=b.dataset.del.split(':');W[id].txs=W[id].txs.filter((_,j)=>j!==+i);saveKid(id);render()}});
+$('sSave').addEventListener('click',()=>{SET={...SET,rate:+$('sRate').value||SET.rate,mult:+$('sMult').value||1,quiz:+$('sQuiz').value||0};const p=$('sPin').value.trim();if(p)SET.pin=p;saveSet();render();$('sSave').textContent='נשמר ✓';setTimeout(()=>$('sSave').textContent='שמירה',1500)});
+
+function render(){renderPick();if(kid&&$('vKid').classList.contains('on')){renderWallet();renderQuiz();renderWords()}if($('vParent').classList.contains('on'))renderParent()}
+render();
+}
+</script>
+<script>
+(function(){const p=()=>{try{parent.postMessage({kidsH:document.documentElement.scrollHeight},'*')}catch(e){}};
+try{new ResizeObserver(p).observe(document.body)}catch(e){}addEventListener('load',p);addEventListener('click',()=>setTimeout(p,60));p();})();
+</script>
+</body>
+</html>
